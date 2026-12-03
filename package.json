@@ -1,0 +1,70 @@
+{
+  "name": "@docreel/sdk",
+  "version": "0.1.0",
+  "description": "Docreel SDK and CLI: create narrated help videos and step screenshots of your app, re-record them from CI on every release, and verify webhooks. Typed, zero dependencies.",
+  "homepage": "https://docs.docreel.io/sdk",
+  "bugs": {
+    "url": "https://www.docreel.io",
+    "email": "support@docreel.io"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "docreel": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "keywords": [
+    "docreel",
+    "sdk",
+    "cli",
+    "documentation",
+    "help-center",
+    "screenshots",
+    "video",
+    "ci",
+    "github-actions",
+    "webhooks",
+    "onboarding"
+  ],
+  "author": "Docreel <support@docreel.io> (https://www.docreel.io)",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ocoya/docreel-sdk.git"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.2"
+  }
+}
